@@ -1,6 +1,6 @@
 # 🧩 EasyLog
 
-Aplicação desktop desenvolvida em Python para automatizar tarefas operacionais em um sistema privado. A ferramenta auxilia na navegação por interfaces do sistema, com OCR para detectar elementos visuais na tela; automatiza interações com mouse e teclado; realiza o envio de mensagens via WhatsApp; registra ocorrências de eventos e processos corporativos; além de tratar e organizar planilhas geradas pelo sistema corporativo, estruturando os dados para facilitar o uso posterior. 
+Aplicação desktop desenvolvida em Python para automatizar tarefas operacionais em um sistema privado. A ferramenta auxilia na navegação por interfaces do sistema, com OCR para detectar elementos visuais na tela; automatiza interações com mouse e teclado; realiza o envio de mensagens via WhatsApp; registra ocorrências de eventos e processos corporativos; além de tratar e organizar planilhas geradas pelo sistema corporativo, estruturando os dados para facilitar o uso posterior.
 
 Todo o processo é executado por meio de uma interface gráfica simples, voltada para reduzir o esforço manual e agilizar o fluxo de trabalho.
 
@@ -38,19 +38,27 @@ Todo o processo é executado por meio de uma interface gráfica simples, voltada
 
 ## 🚀 Como executar
 
-1. Clone o repositório:
+A automação foi desenvolvida para Windows. Os fluxos dependem de acesso autorizado ao sistema original, da interface esperada e do Tesseract OCR instalado no caminho usado pela configuração atual.
 
-    git clone [https://github.com/lucasalc25/easylog](https://github.com/lucasalc25/easylog)
-    
-    cd easylog
+```powershell
+git clone https://github.com/lucasalc25/easylog
+cd easylog
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
 
-2. Instale as dependências:
+Não execute a automação como teste em uma sessão de trabalho: ela controla o mouse e o teclado e pode enviar mensagens ou registrar ocorrências.
 
-    pip install -r requirements.txt
+### Verificação offline
 
-3. Execute a aplicação:
+O comando abaixo verifica a sintaxe sem abrir a aplicação, importar suas dependências ou se conectar ao sistema original. Como as funções de automação dependem daquele ambiente, essa verificação não substitui um teste de ponta a ponta.
 
-    python app.py
+```powershell
+python -m compileall -q app.py bot.py config.py scripts
+```
+
+A formatação do código Python pode ser conferida com `ruff format --check app.py bot.py config.py scripts` (ferramenta opcional, não exigida para executar a aplicação).
 
 ## ✅ Status
 
@@ -71,5 +79,3 @@ Atualmente não está em desenvolvimento ativo, como citado acima, mas o código
     <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" />
   </a>
 </div>
-
- 

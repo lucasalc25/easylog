@@ -2,6 +2,7 @@ from tkinter import messagebox
 import tkinter as tk
 from bot import registrar_ocorrencias
 
+
 def gerar_ocorrencia(tipo_ocorrencia_var, campo_data, campo_titulo, campo_descricao):
     tipo_ocorrencia = tipo_ocorrencia_var.get()  # Pega a opção selecionada
     data = campo_data.get()
@@ -37,6 +38,7 @@ def gerar_ocorrencia(tipo_ocorrencia_var, campo_data, campo_titulo, campo_descri
     campo_descricao.delete("1.0", tk.END)  # Limpa a área de texto antes de inserir
     campo_descricao.insert(tk.END, descricao)
 
+
 def preparar_registros(campo_planilha, campo_data, campo_titulo, campo_descricao):
     arquivo_alunos = campo_planilha.get()
     titulo = campo_titulo.get("1.0", tk.END)
@@ -44,7 +46,9 @@ def preparar_registros(campo_planilha, campo_data, campo_titulo, campo_descricao
     data = campo_data.get()
 
     if len(arquivo_alunos) == 0:
-        messagebox.showinfo("Oops!", "Insira uma planilha de nomes para o envio das mensagens!")
+        messagebox.showinfo(
+            "Oops!", "Insira uma planilha de nomes para o envio das mensagens!"
+        )
         return
     elif len(titulo.strip()) == 0:
         messagebox.showinfo("Oops!", "Insira o título da ocorrência!")
@@ -52,8 +56,9 @@ def preparar_registros(campo_planilha, campo_data, campo_titulo, campo_descricao
     elif len(descricao.strip()) == 0:
         messagebox.showinfo("Oops!", "Insira a descrição da ocorrência!")
         return
-    
-    messagebox.showinfo("Aviso!", "Certifique-se de que o HUB esteja aberto e atrás do easyLog!")
+
+    messagebox.showinfo(
+        "Aviso!", "Certifique-se de que o HUB esteja aberto e atrás do easyLog!"
+    )
 
     registrar_ocorrencias(arquivo_alunos, data, titulo, descricao)
-
