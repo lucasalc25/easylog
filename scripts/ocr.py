@@ -8,16 +8,17 @@ import time
 from config import caminhos
 
 # Configurar Pytesseract
-pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
-   
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+
 def verificar_existencia(elemento):
-    if elemento == 'pesquisa_contato':
+    if elemento == "pesquisa_contato":
         coordenadas = (307, 233, 200, 65)
-    elif elemento == 'pesquisa_aluno':
-        coordenadas = (443,210,737,18)
-    elif elemento == 'lista_faltosos':
-        coordenadas = (375,423,675,82)
-    
+    elif elemento == "pesquisa_aluno":
+        coordenadas = (443, 210, 737, 18)
+    elif elemento == "lista_faltosos":
+        coordenadas = (375, 423, 675, 82)
+
     try:
         # Captura a tela e salva como imagem
         caminho_print = caminhos["print_verificacao"]
@@ -28,13 +29,14 @@ def verificar_existencia(elemento):
 
         # Usar o pytesseract para extrair o texto da imagem
         texto_extraido = pytesseract.image_to_string(imagem)
-        print("Texto extraído da imagem:",texto_extraido)
+        print("Texto extraído da imagem:", texto_extraido)
 
         # Verificar se há texto na imagem
         if texto_extraido.strip():  # strip() remove espaços extras
             return True
     except Exception as e:
         print(f"Erro no OCR: {e}")
+
 
 def localizar_elemento(caminho_imagem, threshold=0.8):
     print = pyautogui.screenshot()
@@ -53,31 +55,33 @@ def localizar_elemento(caminho_imagem, threshold=0.8):
         center_x = max_loc[0] + w // 2
         center_y = max_loc[1] + h // 2
         return (center_x, center_y)
-    
+
     return False
+
 
 def esperar_elemento(elemento):
     while not localizar_elemento(elemento):
         if elemento == caminhos["hub_aberto"]:
-            pyautogui.hotkey('alt','tab')
+            pyautogui.hotkey("alt", "tab")
             time.sleep(1)
-        
+
         time.sleep(1)
+
 
 def encontrar_telefone():
     """
     Captura uma região da tela, detecta e retorna um número de telefone.
-    
+
     Parâmetros:
     - x1, y1, x2, y2: Coordenadas da região da tela a ser analisada.
-    
+
     Retorna:
     - O número de telefone encontrado (string) ou None se não encontrar.
     """
     # Captura a tela e salva como imagem
     caminho_print = caminhos["print_telefones"]
     pyautogui.screenshot(caminho_print, region=(488, 600, 135, 50))
-    
+
     # Abre a imagem completa
     imagem = Image.open(caminho_print)
 
@@ -87,8 +91,12 @@ def encontrar_telefone():
 
     # Se encontrou telefones, retorna o primeiro corrigido
     if texto_extraido:
-        telefone_corrigido = texto_extraido.replace('(02', '(92')  # Corrige erro comum no DDD
-        telefone_corrigido = texto_extraido.replace('(62', '(92')  # Corrige erro comum no DDD
+        telefone_corrigido = texto_extraido.replace(
+            "(02", "(92"
+        )  # Corrige erro comum no DDD
+        telefone_corrigido = texto_extraido.replace(
+            "(62", "(92"
+        )  # Corrige erro comum no DDD
         return telefone_corrigido
 
     return None  # Retorna None se não encontrar telefone
